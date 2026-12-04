@@ -1,7 +1,7 @@
-# Python Virtual Environments and Packaging
+# Python Sanal Ortamlar ve Paketleme Notları
 
-Virtual environments isolate project dependencies so different projects can rely on different package versions without conflicts.
-You can create a virtual environment with `python -m venv .venv` and activate it before running `pip install`.
+Sanal ortamlar, farklı projelerin bağımlılıklarını birbirinden ayırarak sürüm çakışmalarını önler.
+Yeni bir sanal ortam oluşturmak için `python -m venv .venv` komutu kullanılır ve paket kurulumundan önce etkinleştirilir.
 
-For structured projects, keeping a `requirements.txt` or `pyproject.toml` makes builds reproducible across machines and CI pipelines.
-Use `pathlib.Path` instead of raw string concatenation for cross-platform file paths.
+Düzenli projelerde `requirements.txt` veya `pyproject.toml` tutmak, uygulamanın farklı bilgisayarlarda ve CI ortamlarında sorunsuz kurulmasını sağlar.
+Dosya yolları için metin birleştirme yerine işletim sisteminden bağımsız çalışan `pathlib.Path` tercih edilir.
