@@ -1,47 +1,47 @@
 # local-doc-qa
 
-Lightweight RAG assistant for querying local PDF, Markdown, and text files from the terminal or a local web interface.
+Bilgisayarındaki PDF, Markdown ve metin dosyalarına terminalden veya yerel web arayüzünden soru sorabileceğin hafif bir RAG asistanı.
 
-## How it works
+## Nasıl Çalışır?
 
-1. Extracts text from `.pdf`, `.md`, and `.txt` files
-2. Splits documents into overlapping word chunks
-3. Builds a TF-IDF vector index using NumPy and retrieves top matches via cosine similarity
-4. Generates grounded answers with citations using the Gemini API when `GEMINI_API_KEY` is set, or falls back to local extractive answering offline
+1. `.pdf`, `.md` ve `.txt` dosyalarından metin çıkarır
+2. Belgeleri örtüşen (overlapping) parçalara böler
+3. NumPy ile TF-IDF vektör indeksi oluşturur ve kosinüs benzerliğiyle en alakalı parçaları bulur
+4. `GEMINI_API_KEY` tanımlıysa Gemini API ile kaynak göstererek yanıt üretir; anahtar yoksa çevrimdışı yerel özetleme modunda çalışır
 
-## Setup
+## Kurulum
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Optional: set `GEMINI_API_KEY` to enable generative answers via Gemini:
+İsteğe bağlı olarak Gemini API ile yanıt üretmek için ortam değişkenini tanımla:
 
 ```bash
-export GEMINI_API_KEY="your_api_key"
+export GEMINI_API_KEY="api_anahtarin"
 ```
 
-## Usage
+## Kullanım
 
-Index a folder of documents:
+Belge klasörünü indeksle:
 
 ```bash
 python -m docqa index ./sample_docs
 ```
 
-Ask a question from the CLI:
+Terminalden soru sor:
 
 ```bash
-python -m docqa ask "How does RAG retrieve passages?"
+python -m docqa ask "RAG nasıl çalışır?"
 ```
 
-Start the local web UI:
+Yerel web arayüzünü başlat:
 
 ```bash
 python -m docqa serve --port 8080
 ```
 
-## Tests
+## Testler
 
 ```bash
 python -m unittest discover -s tests -v
