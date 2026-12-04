@@ -42,32 +42,32 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "index":
         if not args.folder.exists():
-            print(f"Folder not found: {args.folder}", file=sys.stderr)
+            print(f"Klasör bulunamadı: {args.folder}", file=sys.stderr)
             return 1
         docs = load_directory(args.folder)
         chunks = chunk_documents(docs, chunk_size=args.chunk_size, overlap=args.overlap)
         store = VectorStore.from_chunks(chunks)
         store.save(args.out)
-        print(f"Indexed {len(docs)} document(s) into {len(chunks)} chunk(s) -> {args.out}")
+        print(f"{len(docs)} belge, {len(chunks)} parça olarak indekslendi -> {args.out}")
         return 0
 
     if args.command == "ask":
         if not args.index.exists():
-            print(f"Index not found: {args.index}. Run 'index' first.", file=sys.stderr)
+            print(f"İndeks bulunamadı: {args.index}. Önce 'index' komutunu çalıştırın.", file=sys.stderr)
             return 1
         store = VectorStore.load(args.index)
         hits = store.search(args.question, top_k=args.top_k)
         answer, engine = answer_question(args.question, hits, model=args.model)
         print(f"[{engine}]\n{answer}\n")
         if hits:
-            print("Sources:")
+            print("Kaynaklar:")
             for i, hit in enumerate(hits, start=1):
-                print(f"  [{i}] {hit.source} (chunk {hit.index}, score={hit.score})")
+                print(f"  [{i}] {hit.source} (parça {hit.index}, skor={hit.score})")
         return 0
 
     if args.command == "serve":
         if not args.index.exists():
-            print(f"Index not found: {args.index}. Run 'index' first.", file=sys.stderr)
+            print(f"İndeks bulunamadı: {args.index}. Önce 'index' komutunu çalıştırın.", file=sys.stderr)
             return 1
         run_server(args.index, host=args.host, port=args.port, model=args.model)
         return 0

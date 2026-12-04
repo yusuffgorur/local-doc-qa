@@ -15,10 +15,10 @@ def build_prompt(question: str, hits: list[SearchHit]) -> str:
         context_blocks.append(f"[{i}] ({hit.source})\n{hit.text}")
     context = "\n\n".join(context_blocks)
     return (
-        "Answer the question using only the provided sources. "
-        "Cite source numbers like [1] where relevant. "
-        "If the sources do not contain the answer, say so clearly.\n\n"
-        f"Sources:\n{context}\n\nQuestion: {question}"
+        "Soruyu yalnızca verilen kaynaklara dayanarak Türkçe yanıtla. "
+        "İlgili yerlerde [1] şeklinde kaynak numarası belirt. "
+        "Kaynaklarda yanıt yoksa bunu açıkça söyle.\n\n"
+        f"Kaynaklar:\n{context}\n\nSoru: {question}"
     )
 
 
@@ -38,14 +38,14 @@ def call_gemini(prompt: str, api_key: str, model: str = DEFAULT_GEMINI_MODEL) ->
         data = json.loads(resp.read().decode("utf-8"))
     candidates = data.get("candidates") or []
     if not candidates:
-        return "No response returned by model."
+        return "Modelden yanıt alınamadı."
     parts = candidates[0].get("content", {}).get("parts", [])
     return "".join(p.get("text", "") for p in parts).strip()
 
 
 def extractive_answer(question: str, hits: list[SearchHit], max_sentences: int = 3) -> str:
     if not hits:
-        return "No matching passages found in the indexed documents."
+        return "İndekslenen belgelerde eşleşen bir bölüm bulunamadı."
 
     query_terms = set(tokenize(question))
     scored_sentences = []
@@ -74,7 +74,7 @@ def answer_question(
     model: str = DEFAULT_GEMINI_MODEL,
 ) -> tuple[str, str]:
     if not hits:
-        return "No relevant context found in the indexed documents.", "none"
+        return "İndekslenen belgelerde soruyla ilgili bağlam bulunamadı.", "none"
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if api_key:

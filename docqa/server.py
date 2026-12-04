@@ -7,7 +7,7 @@ from .llm import DEFAULT_GEMINI_MODEL, answer_question
 from .store import VectorStore
 
 HTML_PAGE = """<!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,8 +26,8 @@ HTML_PAGE = """<!doctype html>
 <body>
   <h1>local-doc-qa</h1>
   <form id="qa-form">
-    <input id="question" type="text" placeholder="Ask a question about your indexed documents..." required>
-    <button type="submit">Ask</button>
+    <input id="question" type="text" placeholder="İndekslenen belgeler hakkında bir soru sor..." required>
+    <button type="submit">Sor</button>
   </form>
   <div id="output"></div>
   <script>
@@ -37,7 +37,7 @@ HTML_PAGE = """<!doctype html>
       e.preventDefault();
       const q = document.getElementById("question").value.trim();
       if (!q) return;
-      output.innerHTML = "<div class='card'>Searching...</div>";
+      output.innerHTML = "<div class='card'>Aranıyor...</div>";
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
@@ -45,11 +45,11 @@ HTML_PAGE = """<!doctype html>
       });
       const data = await res.json();
       const sources = (data.sources || []).map((s, i) =>
-        `<div class="source"><strong>[${i + 1}] ${s.source}</strong> (score: ${s.score})<p>${s.text}</p></div>`
+        `<div class="source"><strong>[${i + 1}] ${s.source}</strong> (skor: ${s.score})<p>${s.text}</p></div>`
       ).join("");
       output.innerHTML = `
         <div class="card">
-          <div class="meta">Engine: ${data.engine}</div>
+          <div class="meta">Motor: ${data.engine}</div>
           <p>${data.answer}</p>
           ${sources}
         </div>`;
@@ -107,7 +107,7 @@ def run_server(index_path: Path, host: str = "127.0.0.1", port: int = 8080, mode
             return
 
     server = HTTPServer((host, port), Handler)
-    print(f"Serving local-doc-qa at http://{host}:{port}")
+    print(f"local-doc-qa şu adreste çalışıyor: http://{host}:{port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
