@@ -1,6 +1,6 @@
-# Retrieval-Augmented Generation Notes
+# RAG (Retrieval-Augmented Generation) Temelleri
 
-Retrieval-Augmented Generation (RAG) combines a retrieval step with text generation.
-First, documents are split into overlapping chunks and converted into numeric vectors.
-When a user asks a question, the query is vectorized and compared against stored chunks using cosine similarity.
-The highest-scoring chunks are passed as grounded context to a language model so answers stay faithful to the source documents.
+RAG, arama adımı ile metin üretimini birleştiren bir yapay zeka yaklaşımıdır.
+Öncelikle belgeler örtüşen parçalara bölünür ve sayısal vektörlere dönüştürülür.
+Kullanıcı bir soru sorduğunda, sorgu vektörleştirilir ve kayıtlı parçalarla kosinüs benzerliği üzerinden karşılaştırılır.
+En yüksek skoru alan parçalar dil modeline bağlam olarak verilir; böylece yanıtlar doğrudan kaynak belgelere dayanır.
